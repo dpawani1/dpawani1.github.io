@@ -116,7 +116,7 @@ figcaption { margin-top: 10px; color: var(--soft); font: 400 16px/24px var(--bod
 
 /* The opening: photo, name, one line and links, centered as a group. */
 .hero { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 32px; margin-top: -16px; font-family: var(--mono); font-weight: 700; }
-.hero img { width: 256px; height: 256px; border: solid var(--ink); border-width: 0 8px 8px 0; object-fit: cover; }
+.hero img { width: 256px; height: 320px; border: solid var(--ink); border-width: 0 8px 8px 0; object-fit: cover; }
 .hero h1 { margin-bottom: 16px; font-size: 36px; line-height: 1.375; letter-spacing: 0; }
 .hero h1 a { padding: 0 12px; background: var(--ink); color: var(--paper); font: italic 700 1em/1.25 "Space Mono", var(--mono); text-decoration: none; white-space: nowrap; }
 .hero h1 span { display: block; text-wrap: balance; }
@@ -321,14 +321,14 @@ code { font: 500 .9em/1.6 var(--mono); }
 /* ---------- small screens ---------- */
 
 @media (max-width: 1023px) {
-  .hero img { width: 208px; height: 208px; }
+  .hero img { width: 208px; height: 260px; }
   .hero h1 { font-size: 24px; }
   .welcome { font-size: 20px; line-height: 30px; }
   .hero-links a { font-size: 18px; }
 }
 @media (max-width: 639px) {
   .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; margin-top: 0; padding-top: 8px; text-align: center; }
-  .hero img { width: 160px; height: 160px; }
+  .hero img { width: 160px; height: 200px; }
   /* Shrinks just enough to keep the title on two lines and the line below it on one. */
   .hero h1 { font-size: clamp(18px, calc((100vw - 32px) / 17.6), 24px); }
   .welcome { font-size: clamp(16px, calc((100vw - 32px) / 21.2), 18px); line-height: 27px; }
