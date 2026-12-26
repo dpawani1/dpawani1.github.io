@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecture: A Kinetic Wall That Reacts to You | Darsh Pawani</title>
+<meta name="description" content="Nine actuators, nine 3D-printed flowers and one depth camera. The wall watches for people and hands, then moves in response.">
+<meta name="theme-color" content="#e8eff5">
+<link rel="canonical" href="https://dpawani1.github.io/engineering/tecture/">
+<meta property="og:title" content="Tecture: A Kinetic Wall That Reacts to You | Darsh Pawani">
+<meta property="og:description" content="Nine actuators, nine 3D-printed flowers and one depth camera. The wall watches for people and hands, then moves in response.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dpawani1.github.io/engineering/tecture/">
+<meta property="og:image" content="https://dpawani1.github.io/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%2314273b%22%2F%3E%3Cg%20fill%3D%22%2386bff0%22%3E%3Cpath%20id%3D%22p%22%20d%3D%22M16%2015C20%2011.500%2020%207%2016%204c-4%203-4%207.500%200%2011z%22%2F%3E%3Cpath%20d%3D%22M16%2017c4%203.500%204%208%200%2011-4-3-4-7.500%200-11z%22%2F%3E%3Cpath%20d%3D%22M15%2016c-3.500%204-8%204-11%200%203-4%207.500-4%2011%200z%22%2F%3E%3Cpath%20d%3D%22M17%2016c3.500-4%208-4%2011%200-3%204-7.500%204-11%200z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<!-- Icons: Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+<link rel="preload" href="../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="../../" aria-label="Darsh Pawani, home">Darsh Pawani</a>
+  <nav aria-label="Main">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><span><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></span>Menu</button>
+    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../engineering/" aria-current="page">Engineering projects</a></li><li><a href="../../self-study/">Self-study</a></li><li><a href="../../browse/">Filesystem</a></li></ul>
+  </nav>
+</header>
+<div id="content" tabindex="-1">
+<main data-page="engineering-tecture" class="page project">
+<h1 class="project-title">Tecture: A Kinetic Wall That Reacts to You</h1>
+<p class="meta">Senior capstone, MAE 156B • Winter 2026 • ASME 2nd Place Award </p>
+<p class="btns"><a class="btn" href="https://github.com/dpawani1/Tecture-Actuator-Project" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg><span>View code</span></a> <a class="btn" href="https://www.youtube.com/watch?v=QlPVpfB8VfA" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></svg><span>Watch demo</span></a> <a class="btn" href="https://sites.google.com/eng.ucsd.edu/mae156b-2026winter-team06/home" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></svg><span>Visit team site</span></a></p>
+<figure class="photo"><img src="../../media/tecture-open.webp" width="1200" height="861" alt="Nine open flowers in light blue, green and dark blue, in pots on a black box"><figcaption>The finished wall with every actuator up</figcaption></figure>
+<div class="prose"><p>Tecture, a San Diego design and fabrication studio, makes custom art installations. They wanted to move from static pieces to ones that respond to people, so our team of four built a proof of concept they could scale up.</p>
+<p>It&#39;s a 3×3 grid of linear actuators in a portable box. Each one carries a flower, 3D printed in one piece with its hinges built in. When an actuator rises, the petals clear the rim of the pot and fall open. When it drops, the rim folds them shut again.</p>
+<h2>Try it</h2>
+<figure class="sim" data-sim="wall" data-controls data-label="Simulation. It runs the pattern frames, speed limit and hold times from my project code, shown 3× faster."><div class="sim-stage"></div><figcaption>Simulation. It runs the pattern frames, speed limit and hold times from my project code, shown 3× faster.</figcaption></figure><h2>What I did</h2>
+<p>I wrote the software that runs the wall:</p>
+<ul>
+<li><strong>Vision on a Raspberry Pi 5.</strong> Python code that reads an OAK-D Lite camera and turns depth, open palms and people into commands for each actuator.</li>
+<li><strong>Firmware on an Arduino.</strong> C++ that calibrates the stroke, moves all nine actuators smoothly, homes them at startup and ignores commands for the first ten seconds.</li>
+<li><strong>A control panel.</strong> A desktop app, so Tecture can run patterns and switch modes without touching code.</li>
+</ul>
+<p>I also ran the motion and sound tests that helped us pick an actuator, and designed and printed the camera mount.</p>
+<p>The palm and person detectors are pretrained models, MediaPipe and MobileNet-SSD. My work was everything around them: mapping what the camera sees onto the wall, and deciding when it should move.</p>
+<h2>How it works</h2>
+<p>The camera feeds the Pi, the Pi sends one number over USB, and the Arduino turns it into motion through a PWM driver.</p>
+<p>Each actuator owns one bit of that number. A 1 raises it and a 0 lowers it, so 16 raises only the center flower and 511 raises all nine. Click the grid to build your own.</p>
+<figure class="sim" data-sim="mask"><div class="sim-stage"></div></figure><p>The Pi sends it as plain text, so I can type <code>16</code> into a serial monitor and watch the center flower rise. The firmware never jumps an actuator to its target. Every 10 milliseconds it moves each one a small step closer, so a new command can arrive in the middle of a move and the wall still changes course smoothly.</p>
+<p>The wall also has to be sure before it moves. A camera can change its mind 40 times a second, but an actuator needs seconds to travel, so every mode below waits for a steady signal and then commits.</p>
+<div class="pair"><figure style="flex:1.370" class="photo"><img src="../../media/tecture-depth.webp" width="411" height="300" loading="lazy" alt="A depth image split into a three by three grid, with a distance in millimeters printed in each square"><figcaption>What the depth camera sees. The dark shape is a person standing close to it.</figcaption></figure><figure style="flex:0.946" class="photo"><img src="../../media/tecture-panel.webp" width="900" height="951" loading="lazy" alt="A control panel with buttons for patterns, ramp speed, palm tracking, depth and object detection"><figcaption>The control panel I built with Tkinter</figcaption></figure></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What triggers it</th>
+<th>What the wall does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Depth</td>
+<td>Something closer than 1.5 m in a zone for three frames in a row</td>
+<td>Raises that flower for at least 2 seconds</td>
+</tr>
+<tr>
+<td>Palm</td>
+<td>An open palm held over a zone for 1 second, up to six at once</td>
+<td>Raises that flower for 6 seconds</td>
+</tr>
+<tr>
+<td>Person</td>
+<td>One, two, or three or more people in view</td>
+<td>Raises one row, two rows, or the whole wall</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>A choice in the control panel</td>
+<td>Plays a wave, ripple, checkerboard, snake or pulse</td>
+</tr>
+</tbody></table></div>
+<figure class="photo"><div class="clip"><img src="../../media/palm-tracking.webp" width="560" height="560" data-still="../../media/palm-tracking-still.webp" alt="A person moving two open palms in front of a camera. A blue grid splits the view into nine zones, and the zones with a palm light up."></div><figcaption>My palm tracker splits the camera&#39;s view into nine zones, one for each flower. Hold an open palm in a zone for a second and its flower rises.</figcaption></figure><h2>What went wrong, and what fixed it</h2>
+<ul>
+<li><strong>Moving hands kept starting the timer over.</strong> My first palm filter only sent a command when two frames in a row matched exactly, and a moving hand looks different in every frame. I rebuilt it so each of the nine zones keeps its own timer. Now a hand can drift around, and any zone it stays in still counts down to a move.</li>
+<li><strong>Two thresholds became one.</strong> My first depth mode switched a flower on below 800 mm and off above 1,600 mm. The final one uses a single distance and holds the flower up for at least two seconds, then looks again.</li>
+</ul>
+<h2>Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Required</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stroke</td>
+<td>At least 50 mm</td>
+<td>About 95 mm</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>At least 20 mm/s</td>
+<td>24 mm/s</td>
+</tr>
+<tr>
+<td>Noise</td>
+<td>Below 70 dB</td>
+<td>50 to 52 dB at 0.5 m</td>
+</tr>
+</tbody></table></div>
+<p>Rubber mounts under the actuators cut the noise by about 5 dB. We also ran the wall nonstop for 45 minutes, through 118 interaction attempts and about 760 motion cycles. Nothing stalled, crashed or lost its serial connection.</p>
+<h2>Hardware</h2>
+<ul>
+<li>Nine Actuonix L12-100-50-6-R linear servos (100 mm stroke, 50:1 gearing)</li>
+<li>Raspberry Pi 5 and an OAK-D Lite depth camera</li>
+<li>Arduino Uno and a PCA9685 PWM driver</li>
+<li>Acrylic enclosure, about 46 × 46 × 24 cm</li>
+</ul>
+<div class="pair"><figure style="flex:1.131" class="photo"><img src="../../media/tecture-inside.webp" width="1100" height="973" loading="lazy" alt="Nine metal linear actuators standing in a black acrylic box, with wires between them"><figcaption>Nine linear actuators inside the acrylic box</figcaption></figure><figure style="flex:1.174" class="photo"><img src="../../media/tecture-front.webp" width="857" height="730" loading="lazy" alt="The front of the black box, with a depth camera on a white mount and three pots on top"><figcaption>The depth camera on its 3D-printed mount</figcaption></figure></div>
+<div class="pair"><figure style="flex:1.198" class="photo"><img src="../../media/tecture-stages.webp" width="1000" height="835" loading="lazy" alt="Four light blue flowers on a table, three closed and one flat"><figcaption>The petals and hinges print as a single piece</figcaption></figure><figure style="flex:1.008" class="photo"><img src="../../media/tecture-closed.webp" width="714" height="708" loading="lazy" alt="Nine 3D-printed flowers folded inside their pots"><figcaption>Actuators down. The rims of the pots fold the petals shut.</figcaption></figure></div>
+<p>There are more photos on <a href="https://sites.google.com/eng.ucsd.edu/mae156b-2026winter-team06/multimedia" target="_blank" rel="noopener">our team site</a>.</p>
+<h2>Team</h2>
+<p>Anthony Mark designed and printed the flowers and chose the actuators. Abdulla Zidan built and wired the enclosures. Youngyen Lin did the early CAD and tested ways to create the motion. Matias Lee was our sponsor at Tecture.</p>
+</div>
+<p class="tags"><span>Python</span> <span>OpenCV</span> <span>C++</span> <span>Raspberry Pi 5</span> <span>OAK-D Lite</span> <span>Arduino</span></p>
+<nav class="pager" aria-label="More projects"><a href="../../engineering/pipe-robot/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Pipe robot</a><a href="../../engineering/hazmat-bot/">Hazmat bot<svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg></a></nav>
+</main>
+</div>
+</div>
+<footer class="foot"><div class="foot-in">
+  <p>© 2026 Darsh Pawani</p>
+  <p class="foot-icons"><a href="https://www.linkedin.com/in/darsh-pawani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg></a><a href="https://github.com/dpawani1" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></a><a href="mailto:darshvpawani23@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a></p>
+</div></footer>
+<script src="../../assets/sims.js"></script>
+<script src="../../assets/wall.js"></script>
+<script src="../../assets/mask.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
