@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD Analysis of a Golf Ball | Darsh Pawani</title>
+<meta name="description" content="One dimpled ball, two spin rates, and a look at how backspin turns into lift.">
+<meta name="theme-color" content="#e8eff5">
+<link rel="canonical" href="https://dpawani1.github.io/engineering/golf-ball-cfd/">
+<meta property="og:title" content="CFD Analysis of a Golf Ball | Darsh Pawani">
+<meta property="og:description" content="One dimpled ball, two spin rates, and a look at how backspin turns into lift.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dpawani1.github.io/engineering/golf-ball-cfd/">
+<meta property="og:image" content="https://dpawani1.github.io/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%2314273b%22%2F%3E%3Cg%20fill%3D%22%2386bff0%22%3E%3Cpath%20id%3D%22p%22%20d%3D%22M16%2015C20%2011.500%2020%207%2016%204c-4%203-4%207.500%200%2011z%22%2F%3E%3Cpath%20d%3D%22M16%2017c4%203.500%204%208%200%2011-4-3-4-7.500%200-11z%22%2F%3E%3Cpath%20d%3D%22M15%2016c-3.500%204-8%204-11%200%203-4%207.500-4%2011%200z%22%2F%3E%3Cpath%20d%3D%22M17%2016c3.500-4%208-4%2011%200-3%204-7.500%204-11%200z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<!-- Icons: Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+<link rel="preload" href="../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="../../" aria-label="Darsh Pawani, home">Darsh Pawani</a>
+  <nav aria-label="Main">
+    <button type="button" class="menu" aria-expanded="false" aria-controls="menu"><span><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg><svg class="icon" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg></span>Menu</button>
+    <ul id="menu"><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../engineering/" aria-current="page">Engineering projects</a></li><li><a href="../../self-study/">Self-study</a></li><li><a href="../../browse/">Filesystem</a></li></ul>
+  </nav>
+</header>
+<div id="content" tabindex="-1">
+<main data-page="engineering-golf-ball-cfd" class="page project">
+<h1 class="project-title">CFD Analysis of a Golf Ball</h1>
+<p class="meta">Fluid dynamics in Ansys Fluent • October 2026 </p>
+
+
+<div class="prose"><p>Backspin helps a golf shot stay in the air. To see how, I put the same dimpled ball in the same virtual wind tunnel twice and changed only how fast it spins.</p>
+<figure class="sim" data-sim="golf" data-controls data-label="Illustration of the effect, not my CFD output. My two runs were at 2,000 and 9,000 rpm."><div class="sim-stage"></div><figcaption>Illustration of the effect, not my CFD output. My two runs were at 2,000 and 9,000 rpm.</figcaption></figure><h2>Setup</h2>
+<div class="table-wrap"><table>
+
+<tbody><tr>
+<td>Software</td>
+<td>Ansys Student 2026 R1: Discovery, Fluent Meshing and Fluent</td>
+</tr>
+<tr>
+<td>Ball</td>
+<td>Dimpled CAD model, 42.67 mm across, with its surface set to rotate</td>
+</tr>
+<tr>
+<td>Air speed</td>
+<td>70 m/s</td>
+</tr>
+<tr>
+<td>Backspin</td>
+<td>2,000 rpm, then 9,000 rpm</td>
+</tr>
+<tr>
+<td>Mesh</td>
+<td>107,787 poly-hexcore cells, with 5 boundary layers on the ball</td>
+</tr>
+<tr>
+<td>Turbulence model</td>
+<td>k-omega SST, steady</td>
+</tr>
+</tbody></table></div>
+<p>70 m/s is a driver&#39;s speed and 9,000 rpm is closer to a wedge&#39;s spin, so no real shot looks like the second run. I kept the speed the same on purpose, so that spin was the only thing that changed.</p>
+<h2>What I found</h2>
+<p>More spin gave more lift. On average, the ball at 9,000 rpm had more lift than the ball at 2,000 rpm, with everything else the same.</p>
+<h2>What I wouldn&#39;t trust</h2>
+<p>The wake behind the ball keeps shedding vortices, and a steady solver can&#39;t settle on a flow that never holds still. Lift swung up and down with every iteration. I trust the trend, but any single number is a snapshot, so I&#39;m not quoting one here.</p>
+<p>It nearly fooled me, too. In the pictures I saved, the wake looks more lopsided behind the slow ball than behind the fast one. That was the wobble at the moment I hit save, not the spin.</p>
+<p>Next time I&#39;d run it as a transient simulation and average the forces over time, with a finer mesh. Cells of 1 mm only roughly capture the dimples.</p>
+</div>
+<p class="tags"><span>Ansys Fluent</span> <span>CFD</span> <span>Aerodynamics</span></p>
+<nav class="pager" aria-label="More projects"><a href="../../engineering/bose-headphones/"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>Bose headphones</a><a href="../../engineering/solar-car-pedal/">Solar car pedal<svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg></a></nav>
+</main>
+</div>
+</div>
+<footer class="foot"><div class="foot-in">
+  <p>© 2026 Darsh Pawani</p>
+  <p class="foot-icons"><a href="https://www.linkedin.com/in/darsh-pawani/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M416 32L31.9 32C14.3 32 0 46.5 0 64.3L0 447.7C0 465.5 14.3 480 31.9 480L416 480c17.6 0 32-14.5 32-32.3l0-383.4C448 46.5 433.6 32 416 32zM135.4 416l-66.4 0 0-213.8 66.5 0 0 213.8-.1 0zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77zM384.3 416l-66.4 0 0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2z"/></svg></a><a href="https://github.com/dpawani1" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg></a><a href="mailto:darshvpawani23@gmail.com" aria-label="Email"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"/></svg></a></p>
+</div></footer>
+<script src="../../assets/sims.js"></script>
+<script src="../../assets/golf.js"></script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
